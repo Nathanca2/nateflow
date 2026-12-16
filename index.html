@@ -11,8 +11,8 @@
   <meta name="description" content="NateFlow — Nathan's Personal 16:8 Intermittent Fasting & Eating Window Tracker" />
   <title>NateFlow 16:8 — Nathan's Personal Fasting Tracker</title>
 
-  <!-- Inline Dynamic Manifest for Android PWA / TWA / APK Packaging -->
-  <link id="pwa-manifest" rel="manifest" />
+  <!-- Static Manifest for Android PWA / PWABuilder APK Packaging -->
+  <link id="pwa-manifest" rel="manifest" href="./manifest.json" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -462,4 +462,1311 @@
           </div>
           <label class="relative inline-flex items-center cursor-pointer">
             <input type="checkbox" id="toggle-notifications" onchange="toggleNotifications(this.checked)" class="sr-only peer" />
-            <div class="w-11 h-6 bg-surface-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-
+            <div class="w-11 h-6 bg-surface-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <!-- Audio Chime Toggle -->
+        <div class="flex items-center justify-between py-1 border-t border-white/5 pt-3">
+          <div>
+            <div class="text-xs font-bold text-white">Completion Sound Chime</div>
+            <div class="text-[11px] text-slate-400">Play melodic tone when window ends</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" id="toggle-sound" checked onchange="toggleSound(this.checked)" class="sr-only peer" />
+            <div class="w-11 h-6 bg-surface-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+          </label>
+        </div>
+
+        <!-- Test Pop-Up Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="previewWindowCompletePopup('fasting')" class="py-2.5 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-xs font-semibold text-indigo-300 transition btn-press">
+            🎉 Test Fast Done Pop-Up
+          </button>
+          <button onclick="previewWindowCompletePopup('eating')" class="py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs font-semibold text-emerald-300 transition btn-press">
+            ⏰ Test Eat Done Pop-Up
+          </button>
+        </div>
+      </div>
+
+      <!-- Android APK Packaging Info Card -->
+      <div class="bg-surface-900 border border-white/10 rounded-3xl p-5 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-emerald-400 text-base">🤖</span>
+          <h3 class="text-sm font-bold text-white">Install on Android / Build APK</h3>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Tap <strong class="text-slate-200">Add to Home Screen</strong> in Chrome on Android to run full-screen like a native app, or package this single HTML file with <strong class="text-slate-200">PWABuilder / Capacitor</strong> to generate a signed <code class="text-cyan-300">.apk</code>.
+        </p>
+        <div class="pt-2 flex gap-2">
+          <button onclick="exportDataJSON()" class="flex-1 py-2 px-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-slate-200 btn-press">
+            JSON Backup
+          </button>
+          <button onclick="exportDataCSV()" class="flex-1 py-2 px-3 rounded-xl bg-surface-850 hover:bg-surface-800 border border-white/10 text-xs font-semibold text-slate-200 btn-press">
+            CSV Export
+          </button>
+          <button onclick="openResetConfirmModal()" class="py-2 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-xs font-semibold text-rose-400 btn-press">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Material Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-surface-900/95 backdrop-blur-lg border-t border-white/10 pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-md mx-auto grid grid-cols-4 h-16">
+      <button onclick="switchTab('timer')" id="nav-timer" class="nav-btn flex flex-col items-center justify-center gap-1 text-indigo-400 transition">
+        <div class="nav-pill px-4 py-1 rounded-full bg-indigo-500/15 transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-semibold">Timer</span>
+      </button>
+
+      <button onclick="switchTab('stages')" id="nav-stages" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <div class="nav-pill px-4 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-medium">Stages</span>
+      </button>
+
+      <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <div class="nav-pill px-4 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-medium">History</span>
+      </button>
+
+      <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <div class="nav-pill px-4 py-1 rounded-full transition">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-medium">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS (No native alert/confirm) ==================== -->
+
+  <!-- Modal 0: FULL-SCREEN CELEBRATION / WINDOW COMPLETE POP-UP FOR NATHAN -->
+  <div id="modal-window-complete" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div id="window-complete-card" class="animate-pop-in bg-surface-900 border-2 border-cyan-400/50 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-[0_0_50px_rgba(34,211,238,0.25)] text-center relative overflow-hidden">
+      <!-- Top Decorative Glow -->
+      <div id="popup-glow-bar" class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"></div>
+
+      <div class="mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-3xl shadow-xl shadow-cyan-500/20" id="popup-hero-icon">
+        🎉
+      </div>
+
+      <div class="space-y-1.5">
+        <span id="popup-badge-text" class="inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+          16-Hour Fast Complete
+        </span>
+        <h2 id="popup-headline" class="text-2xl font-extrabold text-white tracking-tight">
+          Time to Eat, Nathan!
+        </h2>
+        <p id="popup-subtext" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          You crushed your 16-hour fasting window! Your body has been burning fat and boosting cellular repair.
+        </p>
+      </div>
+
+      <div class="bg-surface-850 rounded-2xl p-3.5 border border-white/10 flex items-center justify-around">
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Total Fasted</div>
+          <div id="popup-elapsed-stat" class="text-base font-mono font-bold text-cyan-300">16h 00m</div>
+        </div>
+        <div class="h-8 w-px bg-white/10"></div>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Next Window</div>
+          <div id="popup-next-window-stat" class="text-base font-mono font-bold text-emerald-300">8h Eating</div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-1">
+        <button id="popup-primary-cta" onclick="acceptWindowPopupTransition()" class="w-full py-4 px-5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-600/30 transition btn-press">
+          🥗 Start 8-Hour Eating Window
+        </button>
+        <button id="popup-secondary-cta" onclick="dismissWindowPopup()" class="w-full py-3 px-4 rounded-2xl font-semibold text-xs text-slate-300 bg-surface-850 hover:bg-surface-800 border border-white/10 transition btn-press">
+          Keep Fasting (Extend Timer)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: Edit Start Time -->
+  <div id="modal-edit-start" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-surface-900 border border-white/10 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Adjust Window Start Time</h3>
+        <button onclick="closeModal('modal-edit-start')" class="text-slate-400 hover:text-white p-1">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Forgot to start your timer on time, Nathan? Select when you actually began.</p>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1.5">Start Date & Time</label>
+        <input type="datetime-local" id="input-edit-start" class="w-full bg-surface-950 border border-white/15 rounded-2xl px-3.5 py-3 text-sm text-white font-mono focus:outline-none focus:border-indigo-500" />
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeModal('modal-edit-start')" class="flex-1 py-3 rounded-2xl bg-surface-800 text-xs font-semibold text-slate-300 btn-press">Cancel</button>
+        <button onclick="saveEditedStartTime()" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white btn-press">Save Time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: End Fast / Switch Window Confirmation -->
+  <div id="modal-confirm-action" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-surface-900 border border-white/10 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div id="confirm-modal-icon" class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">🥗</div>
+        <div>
+          <h3 id="confirm-modal-title" class="text-base font-bold text-white">End Fast & Start Eating?</h3>
+          <p id="confirm-modal-desc" class="text-xs text-slate-400">Your fast will be saved to your history log.</p>
+        </div>
+      </div>
+      <div class="bg-surface-850 rounded-2xl p-3.5 border border-white/5 flex items-center justify-between">
+        <span class="text-xs text-slate-400">Elapsed Duration</span>
+        <span id="confirm-modal-duration" class="text-sm font-mono font-bold text-white">00h 00m</span>
+      </div>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeModal('modal-confirm-action')" class="flex-1 py-3 rounded-2xl bg-surface-800 text-xs font-semibold text-slate-300 btn-press">Keep Going</button>
+        <button id="confirm-modal-submit" onclick="executeConfirmedTransition()" class="flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white btn-press">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Log Past Fast Manually -->
+  <div id="modal-manual-log" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+    <div class="bg-surface-900 border border-white/10 rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Log Completed Fast</h3>
+        <button onclick="closeModal('modal-manual-log')" class="text-slate-400 hover:text-white p-1">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Fast Started</label>
+          <input type="datetime-local" id="manual-start-input" class="w-full bg-surface-950 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-400 uppercase mb-1">Fast Ended</label>
+          <input type="datetime-local" id="manual-end-input" class="w-full bg-surface-950 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-indigo-500" />
+        </div>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeModal('modal-manual-log')" class="flex-1 py-3 rounded-2xl bg-surface-800 text-xs font-semibold text-slate-300 btn-press">Cancel</button>
+        <button onclick="saveManualFast()" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white btn-press">Add to Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Reset Confirmation -->
+  <div id="modal-reset-confirm" class="fixed inset-0 z-40 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-900 border border-white/10 rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+      <h3 class="text-base font-bold text-white">Reset All Fasting Data?</h3>
+      <p class="text-xs text-slate-400 leading-relaxed">This will clear your active timer, streaks, and fasting history on this device. This action cannot be undone.</p>
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeModal('modal-reset-confirm')" class="flex-1 py-2.5 rounded-2xl bg-surface-800 text-xs font-semibold text-slate-300 btn-press">Cancel</button>
+        <button onclick="resetAllData()" class="flex-1 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white btn-press">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // Constants & Configuration
+    const FAST_HOURS = 16;
+    const EAT_HOURS = 8;
+    const FAST_DURATION_MS = FAST_HOURS * 60 * 60 * 1000;
+    const EAT_DURATION_MS = EAT_HOURS * 60 * 60 * 1000;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 112; // 703.7167
+    const STORAGE_KEY = 'nathan_fastflow_16_8_state_v2';
+
+    // Physiological Stages for a 16-Hour Fast
+    const METABOLIC_STAGES = [
+      {
+        id: 'stage-1',
+        minHours: 0,
+        maxHours: 4,
+        icon: '🩸',
+        title: 'Blood Sugar Rises & Falls',
+        tag: '0–4 Hours',
+        desc: 'Your body finishes digesting your last meal. Insulin rises to shuttle glucose into cells, then begins dropping back to baseline.'
+      },
+      {
+        id: 'stage-2',
+        minHours: 4,
+        maxHours: 8,
+        icon: '⚖️',
+        title: 'Post-Absorptive Phase',
+        tag: '4–8 Hours',
+        desc: 'Insulin levels stabilize and drop low. Your body taps into stored liver glycogen to keep blood sugar steady without food.'
+      },
+      {
+        id: 'stage-3',
+        minHours: 8,
+        maxHours: 12,
+        icon: '🔥',
+        title: 'Fat Burning Begins',
+        tag: '8–12 Hours',
+        desc: 'Glycogen reserves run low and glucagon rises, signaling fat cells to release fatty acids into the bloodstream for energy.'
+      },
+      {
+        id: 'stage-4',
+        minHours: 12,
+        maxHours: 16,
+        icon: '⚡',
+        title: 'Early Ketosis & Cellular Cleanup',
+        tag: '12–16 Hours',
+        desc: 'Your liver converts fatty acids into clean-burning ketones. Mental clarity increases and early autophagy repair pathways activate.'
+      }
+    ];
+
+    // Default Application State Personalized for Nathan (10 AM - 6 PM Eating Window)
+    let appState = {
+      userName: 'Nathan',
+      isActive: false,
+      mode: 'fasting', // 'fasting' | 'eating'
+      startTime: null, // timestamp in ms
+      notifiedCompletion: false,
+      settings: {
+        dailyFastStart: '18:00', // 6:00 PM fast start -> 10:00 AM eat start
+        notificationsEnabled: true,
+        soundEnabled: true
+      },
+      dailyLogs: {
+        date: new Date().toDateString(),
+        waterOz: 0,
+        electrolytesCount: 0,
+        coffeeCount: 0,
+        weightLbs: null,
+        lastWeightLbs: null
+      },
+      history: [] // { id, startTime, endTime, durationMs, completedGoal }
+    };
+
+    let pendingTransitionMode = null;
+    let popupTargetMode = 'eating';
+    let deferredInstallPrompt = null;
+
+    // =========================================================================
+    // INITIALIZATION & PERSISTENCE
+    // =========================================================================
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            settings: { ...appState.settings, ...(parsed.settings || {}) },
+            dailyLogs: { ...appState.dailyLogs, ...(parsed.dailyLogs || {}) }
+          };
+          // Reset daily hydration counters on a new calendar day while keeping lastWeightLbs
+          const todayStr = new Date().toDateString();
+          if (appState.dailyLogs.date !== todayStr) {
+            const prevWeight = appState.dailyLogs.weightLbs || appState.dailyLogs.lastWeightLbs;
+            appState.dailyLogs = {
+              date: todayStr,
+              waterOz: 0,
+              electrolytesCount: 0,
+              coffeeCount: 0,
+              weightLbs: null,
+              lastWeightLbs: prevWeight
+            };
+            saveState();
+          }
+        } else {
+          // Seed a realistic initial state so Nathan immediately sees an active fast
+          const twoHoursAgo = Date.now() - (2 * 60 * 60 * 1000 + 18 * 60 * 1000);
+          appState.isActive = true;
+          appState.mode = 'fasting';
+          appState.startTime = twoHoursAgo;
+          saveState();
+        }
+      } catch (err) {
+        console.error('Error loading saved fasting state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Error saving fasting state:', err);
+      }
+    }
+
+    // =========================================================================
+    // PWA MANIFEST & SERVICE WORKER SETUP (FOR ANDROID APK / PWABUILDER)
+    // =========================================================================
+
+    function setupPWA() {
+      try {
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {
+        // Ignore in restricted iframe previews
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const installBtn = document.getElementById('install-pwa-btn');
+        if (installBtn) {
+          installBtn.classList.remove('hidden');
+          installBtn.onclick = async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            installBtn.classList.add('hidden');
+          };
+        }
+      });
+    }
+
+    // =========================================================================
+    // AUDIO CHIME & WEB NOTIFICATIONS
+    // =========================================================================
+
+    function playChime() {
+      if (!appState.settings.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.14 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.55);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.6);
+        });
+      } catch (e) {
+        console.warn('Web Audio unavailable:', e);
+      }
+    }
+
+    function sendSystemNotification(title, body) {
+      playChime();
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate([250, 120, 250, 120, 400]); } catch (e) {}
+      }
+      showToast(title, body, 'success');
+
+      if (!appState.settings.notificationsEnabled) return;
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, {
+            body,
+            tag: 'fastflow-window-alert',
+            vibrate: [250, 120, 250]
+          });
+        } catch (e) {
+          console.warn('Notification error:', e);
+        }
+      }
+    }
+
+    // =========================================================================
+    // WINDOW COMPLETE CELEBRATION POP-UP (AUTOMATIC + TEST PREVIEW)
+    // =========================================================================
+
+    function showWindowCompletePopup(completedMode, elapsedMsOverride = null) {
+      const isFastDone = completedMode === 'fasting';
+      popupTargetMode = isFastDone ? 'eating' : 'fasting';
+
+      const elapsedMs = elapsedMsOverride !== null
+        ? elapsedMsOverride
+        : (appState.isActive && appState.startTime ? Date.now() - appState.startTime : (isFastDone ? FAST_DURATION_MS : EAT_DURATION_MS));
+
+      const card = document.getElementById('window-complete-card');
+      const glowBar = document.getElementById('popup-glow-bar');
+      const heroIcon = document.getElementById('popup-hero-icon');
+      const badgeText = document.getElementById('popup-badge-text');
+      const headline = document.getElementById('popup-headline');
+      const subtext = document.getElementById('popup-subtext');
+      const elapsedStat = document.getElementById('popup-elapsed-stat');
+      const nextStat = document.getElementById('popup-next-window-stat');
+      const primaryCta = document.getElementById('popup-primary-cta');
+      const secondaryCta = document.getElementById('popup-secondary-cta');
+
+      elapsedStat.textContent = formatHoursMinutes(elapsedMs);
+
+      if (isFastDone) {
+        card.className = 'animate-pop-in bg-surface-900 border-2 border-cyan-400/60 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-[0_0_50px_rgba(34,211,238,0.25)] text-center relative overflow-hidden';
+        glowBar.className = 'absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400';
+        heroIcon.className = 'mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center text-3xl shadow-xl shadow-cyan-500/20';
+        heroIcon.textContent = '🎉';
+        badgeText.className = 'inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30';
+        badgeText.textContent = '16-Hour Fast Complete';
+        headline.textContent = 'Time to Eat, Nathan!';
+        subtext.textContent = 'Your 16-hour fasting window is down! Ready to log your fast and open your 8-hour eating window?';
+        elapsedStat.className = 'text-base font-mono font-bold text-cyan-300';
+        nextStat.className = 'text-base font-mono font-bold text-emerald-300';
+        nextStat.textContent = '8h Eating';
+        primaryCta.className = 'w-full py-4 px-5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-600/30 transition btn-press';
+        primaryCta.textContent = '🥗 Start 8-Hour Eating Window';
+        secondaryCta.textContent = 'Keep Fasting (Extend Timer)';
+      } else {
+        card.className = 'animate-pop-in bg-surface-900 border-2 border-indigo-400/60 rounded-3xl w-full max-w-md p-6 space-y-5 shadow-[0_0_50px_rgba(99,102,241,0.25)] text-center relative overflow-hidden';
+        glowBar.className = 'absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-amber-400 via-indigo-500 to-cyan-400';
+        heroIcon.className = 'mx-auto w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center text-3xl shadow-xl shadow-indigo-500/20';
+        heroIcon.textContent = '🌙';
+        badgeText.className = 'inline-block text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30';
+        badgeText.textContent = '8-Hour Eating Window Closed';
+        headline.textContent = 'Ready to Fast, Nathan!';
+        subtext.textContent = 'Your 8-hour nourishment window has wrapped up. Start your 16-hour overnight fast now.';
+        elapsedStat.className = 'text-base font-mono font-bold text-amber-300';
+        nextStat.className = 'text-base font-mono font-bold text-indigo-300';
+        nextStat.textContent = '16h Fasting';
+        primaryCta.className = 'w-full py-4 px-5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-600/30 transition btn-press';
+        primaryCta.textContent = '🌙 Start 16-Hour Fast Now';
+        secondaryCta.textContent = 'Extend Eating Window';
+      }
+
+      openModal('modal-window-complete');
+    }
+
+    function previewWindowCompletePopup(mode) {
+      playChime();
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+      }
+      const demoMs = mode === 'fasting' ? FAST_DURATION_MS : EAT_DURATION_MS;
+      showWindowCompletePopup(mode, demoMs);
+    }
+
+    function acceptWindowPopupTransition() {
+      closeModal('modal-window-complete');
+      pendingTransitionMode = popupTargetMode;
+      executeConfirmedTransition();
+    }
+
+    function dismissWindowPopup() {
+      closeModal('modal-window-complete');
+      showToast('Timer Running', 'Keeping your current window active, Nathan.', 'info');
+    }
+
+    async function toggleNotifications(enabled) {
+      if (enabled) {
+        if (!('Notification' in window)) {
+          showToast('Unsupported', 'Web notifications are not supported in this browser.', 'warn');
+          document.getElementById('toggle-notifications').checked = false;
+          return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+          appState.settings.notificationsEnabled = true;
+          showToast('Notifications Enabled', 'You will be alerted when your window finishes.', 'success');
+        } else {
+          appState.settings.notificationsEnabled = false;
+          document.getElementById('toggle-notifications').checked = false;
+          showToast('Permission Blocked', 'Enable notifications in Android/Browser site settings.', 'warn');
+        }
+      } else {
+        appState.settings.notificationsEnabled = false;
+      }
+      saveState();
+      updateSettingsUI();
+    }
+
+    function toggleSound(enabled) {
+      appState.settings.soundEnabled = enabled;
+      saveState();
+      if (enabled) playChime();
+    }
+
+    function triggerTestAlert() {
+      previewWindowCompletePopup('fasting');
+    }
+
+    // =========================================================================
+    // FORMATTING HELPERS
+    // =========================================================================
+
+    function formatHMS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatHoursMinutes(ms) {
+      const totalMin = Math.max(0, Math.floor(ms / 60000));
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return `${h}h ${String(m).padStart(2, '0')}m`;
+    }
+
+    function formatTime12h(timestamp) {
+      const d = new Date(timestamp);
+      return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function formatRelativeDay(timestamp) {
+      const d = new Date(timestamp);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+
+      if (d.toDateString() === today.toDateString()) return 'Today';
+      if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
+      if (d.toDateString() === tomorrow.toDateString()) return 'Tomorrow';
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+
+    function toDateTimeLocalValue(timestamp) {
+      const d = new Date(timestamp);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // =========================================================================
+    // CORE TIMER & UI RENDER LOOP
+    // =========================================================================
+
+    function updateTimerUI() {
+      const now = Date.now();
+      const isFasting = appState.mode === 'fasting';
+      const targetDuration = isFasting ? FAST_DURATION_MS : EAT_DURATION_MS;
+
+      const ring = document.getElementById('progress-ring');
+      const phaseBadge = document.getElementById('phase-badge');
+      const phaseDot = document.getElementById('phase-dot');
+      const phaseLabel = document.getElementById('phase-label');
+      const modePillFast = document.getElementById('mode-pill-fast');
+      const modePillEat = document.getElementById('mode-pill-eat');
+      const primaryBtn = document.getElementById('primary-action-btn');
+      const primaryBtnText = document.getElementById('primary-btn-text');
+      const primaryBtnIcon = document.getElementById('primary-btn-icon');
+      const percentPill = document.getElementById('percent-pill');
+      const activeStageBanner = document.getElementById('active-stage-banner');
+
+      // Theme Styling per Mode
+      if (isFasting) {
+        ring.setAttribute('stroke', 'url(#fastingGradient)');
+        phaseBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 mb-2';
+        phaseDot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+        phaseLabel.textContent = "Nathan's Fasting Window (16h)";
+        modePillFast.className = 'py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-md';
+        modePillEat.className = 'py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200';
+        percentPill.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-surface-800 text-[11px] font-bold text-cyan-300 border border-white/5';
+        activeStageBanner.classList.remove('hidden');
+      } else {
+        ring.setAttribute('stroke', 'url(#eatingGradient)');
+        phaseBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2';
+        phaseDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        phaseLabel.textContent = "Nathan's Eating Window (8h)";
+        modePillEat.className = 'py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 bg-emerald-600 text-white shadow-md';
+        modePillFast.className = 'py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-1.5 text-slate-400 hover:text-slate-200';
+        percentPill.className = 'mt-2 px-2.5 py-0.5 rounded-full bg-surface-800 text-[11px] font-bold text-emerald-300 border border-white/5';
+        activeStageBanner.classList.add('hidden');
+      }
+
+      const quickAdjustBar = document.getElementById('quick-adjust-bar');
+
+      if (!appState.isActive || !appState.startTime) {
+        // Idle / Ready State
+        if (quickAdjustBar) quickAdjustBar.classList.add('hidden');
+        ring.style.strokeDashoffset = RING_CIRCUMFERENCE;
+        document.getElementById('timer-sub-top').textContent = 'Ready to Begin';
+        document.getElementById('main-countdown').textContent = isFasting ? '16:00:00' : '08:00:00';
+        document.getElementById('elapsed-display').textContent = '00:00:00';
+        percentPill.textContent = '0% Complete';
+        document.getElementById('start-time-display').textContent = 'Not started';
+        document.getElementById('start-date-display').textContent = 'Tap below';
+        document.getElementById('goal-label').textContent = isFasting ? '16h Goal' : '8h Window';
+        document.getElementById('end-time-display').textContent = '--:--';
+        document.getElementById('end-date-display').textContent = '--';
+
+        primaryBtn.className = 'w-full mt-4 py-4 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-600/25 transition-all btn-press flex items-center justify-center gap-2';
+        primaryBtnIcon.textContent = isFasting ? '⚡' : '🥗';
+        primaryBtnText.textContent = isFasting ? 'Start Fasting' : 'Start Eating Window';
+        updateStagesUI(0);
+        return;
+      }
+
+      if (quickAdjustBar) quickAdjustBar.classList.remove('hidden');
+
+      // Active Timer Calculations
+      const elapsedMs = Math.max(0, now - appState.startTime);
+      const endTime = appState.startTime + targetDuration;
+      const remainingMs = endTime - now;
+      const progressRatio = Math.min(1, elapsedMs / targetDuration);
+      const pct = Math.floor(progressRatio * 100);
+
+      // Update SVG Ring
+      const offset = RING_CIRCUMFERENCE - progressRatio * RING_CIRCUMFERENCE;
+      ring.style.strokeDashoffset = offset.toFixed(2);
+
+      // Update Countdown / Overtime Readout
+      if (remainingMs >= 0) {
+        document.getElementById('timer-sub-top').textContent = 'Remaining';
+        document.getElementById('main-countdown').textContent = formatHMS(remainingMs);
+        document.getElementById('goal-badge').textContent = 'Target';
+        document.getElementById('goal-badge').className = isFasting ? 'text-[10px] font-semibold text-cyan-400' : 'text-[10px] font-semibold text-emerald-400';
+      } else {
+        document.getElementById('timer-sub-top').textContent = isFasting ? 'Goal Reached (+Bonus)' : 'Window Ended';
+        document.getElementById('main-countdown').textContent = '+' + formatHMS(Math.abs(remainingMs));
+        document.getElementById('goal-badge').textContent = 'Completed!';
+        // Trigger one-time pop-up & notification when goal completes
+        if (!appState.notifiedCompletion) {
+          appState.notifiedCompletion = true;
+          saveState();
+          if (isFasting) {
+            sendSystemNotification('🎉 Time to Eat, Nathan!', 'Your 16-hour fast is complete! Ready to open your 8h eating window.');
+            showWindowCompletePopup('fasting', elapsedMs);
+          } else {
+            sendSystemNotification('⏰ Eating Window Closed, Nathan', 'Your 8h eating window ended. Ready to start your 16h fast?');
+            showWindowCompletePopup('eating', elapsedMs);
+          }
+        }
+      }
+
+      document.getElementById('elapsed-display').textContent = formatHMS(elapsedMs);
+      percentPill.textContent = `${pct}% Complete`;
+
+      // Start & End Timestamps
+      document.getElementById('start-time-display').textContent = formatTime12h(appState.startTime);
+      document.getElementById('start-date-display').textContent = formatRelativeDay(appState.startTime);
+      document.getElementById('goal-label').textContent = isFasting ? '16h Goal' : '8h Window';
+      document.getElementById('end-time-display').textContent = formatTime12h(endTime);
+      document.getElementById('end-date-display').textContent = formatRelativeDay(endTime);
+
+      // Update Primary CTA Button
+      if (isFasting) {
+        primaryBtn.className = 'w-full mt-4 py-4 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-600/25 transition-all btn-press flex items-center justify-center gap-2';
+        primaryBtnIcon.textContent = '🥗';
+        primaryBtnText.textContent = 'End Fast & Start Eating';
+      } else {
+        primaryBtn.className = 'w-full mt-4 py-4 px-6 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 shadow-lg shadow-indigo-600/25 transition-all btn-press flex items-center justify-center gap-2';
+        primaryBtnIcon.textContent = '🌙';
+        primaryBtnText.textContent = 'End Eating & Start Fast';
+      }
+
+      // Update Metabolic Stages
+      const elapsedHours = isFasting ? elapsedMs / 3600000 : 0;
+      updateStagesUI(elapsedHours);
+    }
+
+    // =========================================================================
+    // METABOLIC STAGES RENDERING
+    // =========================================================================
+
+    function updateStagesUI(elapsedHours) {
+      // Determine current stage
+      let currentStage = METABOLIC_STAGES[0];
+      for (const st of METABOLIC_STAGES) {
+        if (elapsedHours >= st.minHours) {
+          currentStage = st;
+        }
+      }
+
+      // Update Mini Banner on Timer Screen
+      document.getElementById('mini-stage-icon').textContent = currentStage.icon;
+      document.getElementById('mini-stage-title').textContent = `${currentStage.title} (${currentStage.tag})`;
+
+      // Update Stages Tab Badge
+      document.getElementById('stages-elapsed-badge').textContent = `${elapsedHours.toFixed(1)}h elapsed`;
+
+      // Render Timeline Cards
+      const listEl = document.getElementById('stages-list');
+      listEl.innerHTML = METABOLIC_STAGES.map((stage) => {
+        const isCompleted = elapsedHours >= stage.maxHours;
+        const isCurrent = elapsedHours >= stage.minHours && elapsedHours < stage.maxHours && appState.isActive && appState.mode === 'fasting';
+        const isActiveOrDone = isCompleted || isCurrent;
+
+        let borderClass = 'border-white/5 bg-surface-850/60 opacity-75';
+        let statusBadge = `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-800 text-slate-400">${stage.tag}</span>`;
+
+        if (isCurrent) {
+          borderClass = 'border-cyan-400/50 bg-gradient-to-br from-indigo-950/80 to-surface-850 shadow-lg shadow-cyan-500/10 opacity-100';
+          statusBadge = `<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 animate-pulse">Active Now • ${stage.tag}</span>`;
+        } else if (isCompleted) {
+          borderClass = 'border-emerald-500/30 bg-surface-850 opacity-100';
+          statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">✓ Reached</span>`;
+        }
+
+        // Calculate sub-progress inside current stage
+        let progressBarHTML = '';
+        if (isCurrent) {
+          const pctInStage = Math.min(100, Math.max(5, ((elapsedHours - stage.minHours) / (stage.maxHours - stage.minHours)) * 100));
+          progressBarHTML = `
+            <div class="w-full h-1.5 bg-surface-950 rounded-full overflow-hidden mt-3">
+              <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-500" style="width: ${pctInStage}%"></div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl p-4 border transition-all ${borderClass}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl ${isActiveOrDone ? 'bg-indigo-500/20' : 'bg-surface-800'} flex items-center justify-center text-xl shrink-0">
+                  ${stage.icon}
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-white">${stage.title}</h3>
+                  <div class="mt-1">${statusBadge}</div>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-300/90 leading-relaxed mt-2.5">${stage.desc}</p>
+            ${progressBarHTML}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // USER ACTIONS & PHASE TRANSITIONS
+    // =========================================================================
+
+    function handlePrimaryAction() {
+      if (!appState.isActive) {
+        // Start current mode immediately
+        appState.isActive = true;
+        appState.startTime = Date.now();
+        appState.notifiedCompletion = false;
+        saveState();
+        updateTimerUI();
+        showToast(
+          appState.mode === 'fasting' ? '🌙 16h Fast Started, Nathan' : '🥗 8h Eating Window Open, Nathan',
+          'Timer is running. Stay hydrated!',
+          'info'
+        );
+        return;
+      }
+
+      // If active, prompt confirmation to switch mode (and log fast if currently fasting)
+      const targetMode = appState.mode === 'fasting' ? 'eating' : 'fasting';
+      promptSwitchMode(targetMode);
+    }
+
+    function nudgeStartTime(minutesDelta) {
+      if (!appState.isActive || !appState.startTime) return;
+      const newStart = appState.startTime + minutesDelta * 60 * 1000;
+      if (newStart > Date.now()) {
+        showToast('Invalid Time', 'Start time cannot be in the future.', 'warn');
+        return;
+      }
+      appState.startTime = newStart;
+      const targetDuration = appState.mode === 'fasting' ? FAST_DURATION_MS : EAT_DURATION_MS;
+      if (Date.now() - appState.startTime < targetDuration) {
+        appState.notifiedCompletion = false;
+      }
+      saveState();
+      updateTimerUI();
+      showToast('Start Time Nudged', `Updated start to ${formatTime12h(newStart)}`, 'info');
+    }
+
+    // =========================================================================
+    // DAILY HYDRATION, ELECTROLYTES & WEIGHT TRACKER
+    // =========================================================================
+
+    function logHydration(type, ozAmount) {
+      const todayStr = new Date().toDateString();
+      if (appState.dailyLogs.date !== todayStr) {
+        appState.dailyLogs.date = todayStr;
+        appState.dailyLogs.waterOz = 0;
+        appState.dailyLogs.electrolytesCount = 0;
+        appState.dailyLogs.coffeeCount = 0;
+      }
+
+      appState.dailyLogs.waterOz += ozAmount;
+      if (type === 'electrolytes') appState.dailyLogs.electrolytesCount += 1;
+      if (type === 'coffee') appState.dailyLogs.coffeeCount += 1;
+
+      saveState();
+      updateDailyFuelUI();
+      showToast('Hydration Logged', `Total today: ${appState.dailyLogs.waterOz} oz`, 'info');
+    }
+
+    function saveDailyWeight() {
+      const input = document.getElementById('daily-weight-input');
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 50 || val > 700) {
+        showToast('Enter Weight', 'Please enter a valid weight in lbs.', 'warn');
+        return;
+      }
+      appState.dailyLogs.weightLbs = val;
+      appState.dailyLogs.lastWeightLbs = val;
+      saveState();
+      input.value = '';
+      updateDailyFuelUI();
+      showToast('Weight Logged', `Saved ${val.toFixed(1)} lbs for Nathan`, 'success');
+    }
+
+    function updateDailyFuelUI() {
+      const goalOz = 96;
+      const currentOz = appState.dailyLogs.waterOz || 0;
+      const pct = Math.min(100, Math.round((currentOz / goalOz) * 100));
+
+      const badge = document.getElementById('water-total-badge');
+      const bar = document.getElementById('water-progress-bar');
+      if (badge) badge.textContent = `${currentOz} / ${goalOz} oz`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      const wEl = document.getElementById('count-water');
+      const eEl = document.getElementById('count-electrolytes');
+      const cEl = document.getElementById('count-coffee');
+      if (wEl) wEl.textContent = `${currentOz} oz`;
+      if (eEl) eEl.textContent = `${appState.dailyLogs.electrolytesCount || 0} pkts`;
+      if (cEl) cEl.textContent = `${appState.dailyLogs.coffeeCount || 0} cups`;
+
+      const trendEl = document.getElementById('weight-trend-text');
+      if (trendEl) {
+        if (appState.dailyLogs.weightLbs) {
+          trendEl.textContent = `Logged today: ${appState.dailyLogs.weightLbs.toFixed(1)} lbs`;
+          trendEl.className = 'text-[11px] text-emerald-400 font-semibold';
+        } else if (appState.dailyLogs.lastWeightLbs) {
+          trendEl.textContent = `Last weigh-in: ${appState.dailyLogs.lastWeightLbs.toFixed(1)} lbs`;
+          trendEl.className = 'text-[11px] text-slate-400';
+        } else {
+          trendEl.textContent = 'No weigh-in logged today';
+          trendEl.className = 'text-[11px] text-slate-400';
+        }
+      }
+    }
+
+    function promptSwitchMode(targetMode) {
+      if (appState.isActive && appState.mode === targetMode) return;
+
+      if (!appState.isActive) {
+        appState.mode = targetMode;
+        saveState();
+        updateTimerUI();
+        return;
+      }
+
+      pendingTransitionMode = targetMode;
+      const elapsedMs = Date.now() - appState.startTime;
+
+      const iconEl = document.getElementById('confirm-modal-icon');
+      const titleEl = document.getElementById('confirm-modal-title');
+      const descEl = document.getElementById('confirm-modal-desc');
+      const durEl = document.getElementById('confirm-modal-duration');
+      const submitBtn = document.getElementById('confirm-modal-submit');
+
+      durEl.textContent = formatHoursMinutes(elapsedMs);
+
+      if (appState.mode === 'fasting') {
+        iconEl.textContent = '🥗';
+        iconEl.className = 'w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl';
+        titleEl.textContent = 'End Fast & Start Eating?';
+        descEl.textContent = elapsedMs >= FAST_DURATION_MS
+          ? 'Awesome! You completed your 16h fast. Saving to your streak.'
+          : 'You are ending before 16h. This fast will still be logged in history.';
+        submitBtn.className = 'flex-1 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white btn-press';
+        submitBtn.textContent = 'End Fast & Eat';
+      } else {
+        iconEl.textContent = '🌙';
+        iconEl.className = 'w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl';
+        titleEl.textContent = 'End Eating & Start Fast?';
+        descEl.textContent = 'Your 8h eating window will close and your 16h fast timer will start now.';
+        submitBtn.className = 'flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white btn-press';
+        submitBtn.textContent = 'Start 16h Fast';
+      }
+
+      openModal('modal-confirm-action');
+    }
+
+    function executeConfirmedTransition() {
+      const now = Date.now();
+
+      // If ending a fast, record it in history
+      if (appState.isActive && appState.mode === 'fasting' && appState.startTime) {
+        const durationMs = Math.max(60000, now - appState.startTime);
+        appState.history.unshift({
+          id: 'fast_' + now,
+          startTime: appState.startTime,
+          endTime: now,
+          durationMs,
+          completedGoal: durationMs >= FAST_DURATION_MS * 0.95 // 95%+ counts as full goal
+        });
+      }
+
+      appState.mode = pendingTransitionMode || (appState.mode === 'fasting' ? 'eating' : 'fasting');
+      appState.isActive = true;
+      appState.startTime = now;
+      appState.notifiedCompletion = false;
+
+      saveState();
+      closeModal('modal-confirm-action');
+      updateTimerUI();
+      renderHistoryAndStats();
+
+      showToast(
+        appState.mode === 'eating' ? '🥗 Fast Logged! Eating Window Open' : '🌙 16h Fast Started',
+        appState.mode === 'eating' ? 'Enjoy your 8-hour nourishment window.' : 'Your body is entering fasting mode.',
+        'success'
+      );
+    }
+
+    // =========================================================================
+    // EDIT START TIME MODAL
+    // =========================================================================
+
+    function openEditStartModal() {
+      const baseTime = appState.isActive && appState.startTime ? appState.startTime : Date.now();
+      document.getElementById('input-edit-start').value = toDateTimeLocalValue(baseTime);
+      openModal('modal-edit-start');
+    }
+
+    function saveEditedStartTime() {
+      const val = document.getElementById('input-edit-start').value;
+      if (!val) return;
+      const parsedMs = new Date(val).getTime();
+      if (isNaN(parsedMs)) return;
+
+      if (parsedMs > Date.now()) {
+        showToast('Invalid Time', 'Start time cannot be in the future.', 'warn');
+        return;
+      }
+
+      appState.startTime = parsedMs;
+      appState.isActive = true;
+      appState.notifiedCompletion = false;
+      saveState();
+      closeModal('modal-edit-start');
+      updateTimerUI();
+      showToast('Start Time Updated', `Adjusted to ${formatTime12h(parsedMs)}`, 'info');
+    }
+
+    // =========================================================================
+    // HISTORY & STREAK TRACKER
+    // =========================================================================
+
+    function calculateStreak() {
+      const completedFasts = appState.history.filter(h => h.completedGoal);
+      if (completedFasts.length === 0) return 0;
+
+      // Sort newest first
+      const sorted = [...completedFasts].sort((a, b) => b.endTime - a.endTime);
+      const uniqueDays = [];
+      sorted.forEach(item => {
+        const dayStr = new Date(item.endTime).toDateString();
+        if (!uniqueDays.includes(dayStr)) uniqueDays.push(dayStr);
+      });
+
+      let streak = 0;
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+
+      // Streak is active if most recent fast was today or yesterday
+      if (uniqueDays[0] !== today.toDateString() && uniqueDays[0] !== yesterday.toDateString()) {
+        return 0;
+      }
+
+      let expectedDate = new Date(uniqueDays[0]);
+      for (const dayStr of uniqueDays) {
+        if (dayStr === expectedDate.toDateString()) {
+          streak++;
+          expectedDate.setDate(expectedDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderHistoryAndStats() {
+      const total = appState.history.length;
+      const streak = calculateStreak();
+      const totalMs = appState.history.reduce((acc, item) => acc + item.durationMs, 0);
+      const avgHours = total > 0 ? (totalMs / total / 3600000).toFixed(1) : '0.0';
+
+      document.getElementById('header-streak').textContent = `${streak}d`;
+      document.getElementById('stat-streak').textContent = streak;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-avg').textContent = `${avgHours}h`;
+
+      const listEl = document.getElementById('history-list');
+      if (total === 0) {
+        listEl.innerHTML = `
+          <div class="bg-surface-900/60 border border-white/5 rounded-3xl p-8 text-center">
+            <div class="text-3xl mb-2">📊</div>
+            <div class="text-sm font-bold text-slate-200">No Completed Fasts Yet</div>
+            <p class="text-xs text-slate-400 mt-1">Complete your first 16-hour fast or tap "+ Log Fast" to build your streak.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = appState.history.map((entry) => {
+        const hrs = (entry.durationMs / 3600000).toFixed(1);
+        const dateLabel = new Date(entry.endTime).toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+        const timeRange = `${formatTime12h(entry.startTime)} → ${formatTime12h(entry.endTime)}`;
+
+        return `
+          <div class="bg-surface-900 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl ${entry.completedGoal ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center font-bold text-xs shrink-0">
+                ${hrs}h
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-white">${dateLabel}</span>
+                  ${entry.completedGoal
+                    ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">16:8 Goal Hit</span>'
+                    : '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">Partial</span>'}
+                </div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${timeRange}</div>
+              </div>
+            </div>
+            <button onclick="deleteHistoryEntry('${entry.id}')" class="p-2 rounded-xl text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition" aria-label="Delete Entry">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteHistoryEntry(id) {
+      appState.history = appState.history.filter(item => item.id !== id);
+      saveState();
+      renderHistoryAndStats();
+      showToast('Entry Removed', 'Fasting log entry deleted.', 'info');
+    }
+
+    function openManualLogModal() {
+      const now = Date.now();
+      const sixteenHoursAgo = now - FAST_DURATION_MS;
+      document.getElementById('manual-start-input').value = toDateTimeLocalValue(sixteenHoursAgo);
+      document.getElementById('manual-end-input').value = toDateTimeLocalValue(now);
+      openModal('modal-manual-log');
+    }
+
+    function saveManualFast() {
+      const startVal = document.getElementById('manual-start-input').value;
+      const endVal = document.getElementById('manual-end-input').value;
+      if (!startVal || !endVal) return;
+
+      const startMs = new Date(startVal).getTime();
+      const endMs = new Date(endVal).getTime();
+
+      if (endMs <= startMs) {
+        showToast('Invalid Range', 'End time must be after start time.', 'warn');
+        return;
+      }
+
+      const durationMs = endMs - startMs;
+      appState.history.unshift({
+        id: 'fast_' + Date.now(),
+        startTime: startMs,
+        endTime: endMs,
+        durationMs,
+        completedGoal: durationMs >= FAST_DURATION_MS * 0.95
+      });
+
+      appState.history.sort((a, b) => b.endTime - a.endTime);
+      saveState();
+      closeModal('modal-manual-log');
+      renderHistoryAndStats();
+      showToast('Fast Logged', `Added ${formatHoursMinutes(durationMs)} fast to history.`, 'success');
+    }
+
+    // =========================================================================
+    // SCHEDULE & SETTINGS
+    // =========================================================================
+
+    function updateScheduleSetting(timeStr) {
+      if (!timeStr) return;
+      appState.settings.dailyFastStart = timeStr;
+      saveState();
+      updateSettingsUI();
+      showToast('Schedule Updated', 'Your 16:8 daily routine has been saved.', 'info');
+    }
+
+    function applyPreset(timeStr) {
+      document.getElementById('setting-fast-start').value = timeStr;
+      updateScheduleSetting(timeStr);
+    }
+
+    function updateSettingsUI() {
+      const startStr = appState.settings.dailyFastStart || '18:00';
+      document.getElementById('setting-fast-start').value = startStr;
+
+      const [hh, mm] = startStr.split(':').map(Number);
+      const fastDate = new Date();
+      fastDate.setHours(hh, mm, 0, 0);
+
+      const eatDate = new Date(fastDate.getTime() + FAST_DURATION_MS);
+      const fastFormatted = fastDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      const eatFormatted = eatDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+      document.getElementById('setting-eat-window-preview').textContent = `Eating window opens at ${eatFormatted}`;
+      document.getElementById('schedule-summary-text').textContent = `Fast ${fastFormatted} – ${eatFormatted} • Eat ${eatFormatted} – ${fastFormatted}`;
+
+      document.getElementById('toggle-notifications').checked = !!appState.settings.notificationsEnabled;
+      document.getElementById('toggle-sound').checked = appState.settings.soundEnabled !== false;
+    }
+
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nateflow-16-8-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON Backup Downloaded', "NateFlow backup saved to device.", 'success');
+    }
+
+    function exportDataCSV() {
+      const headers = ['Date', 'Start Time', 'End Time', 'Duration (Hours)', '16:8 Goal Completed'];
+      const rows = appState.history.map((entry) => [
+        new Date(entry.endTime).toLocaleDateString(),
+        new Date(entry.startTime).toLocaleString(),
+        new Date(entry.endTime).toLocaleString(),
+        (entry.durationMs / 3600000).toFixed(2),
+        entry.completedGoal ? 'Yes' : 'No'
+      ]);
+      const csvContent = [headers, ...rows].map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nateflow-fasting-history-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV Exported', 'NateFlow fasting history exported as spreadsheet.', 'success');
+    }
+
+    function openResetConfirmModal() {
+      openModal('modal-reset-confirm');
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = {
+        userName: 'Nathan',
+        isActive: false,
+        mode: 'fasting',
+        startTime: null,
+        notifiedCompletion: false,
+        settings: {
+          dailyFastStart: '18:00',
+          notificationsEnabled: true,
+          soundEnabled: true
+        },
+        dailyLogs: {
+          date: new Date().toDateString(),
+          waterOz: 0,
+          electrolytesCount: 0,
+          coffeeCount: 0,
+          weightLbs: null,
+          lastWeightLbs: null
+        },
+        history: []
+      };
+      saveState();
+      closeModal('modal-reset-confirm');
+      updateTimerUI();
+      updateDailyFuelUI();
+      renderHistoryAndStats();
+      updateSettingsUI();
+      showToast('App Reset', 'All data has been cleared.', 'info');
+    }
+
+    // =========================================================================
+    // NAVIGATION, MODALS & TOASTS
+    // =========================================================================
+
+    function switchTab(tabName) {
+      const tabs = ['timer', 'stages', 'history', 'settings'];
+      tabs.forEach((t) => {
+        const section = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        const pill = navBtn.querySelector('.nav-pill');
+
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          navBtn.classList.remove('text-slate-400');
+          navBtn.classList.add('text-indigo-400');
+          pill.classList.add('bg-indigo-500/15');
+        } else {
+          section.classList.add('hidden');
+          navBtn.classList.add('text-slate-400');
+          navBtn.classList.remove('text-indigo-400');
+          pill.classList.remove('bg-indigo-500/15');
+        }
+      });
+
+      if (tabName === 'history') renderHistoryAndStats();
+      if (tabName === 'settings') updateSettingsUI();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const accentColors = {
+        success: 'border-emerald-500/40 bg-surface-900/95 text-emerald-300',
+        warn: 'border-amber-500/40 bg-surface-900/95 text-amber-300',
+        info: 'border-indigo-500/40 bg-surface-900/95 text-indigo-300'
+      };
+
+      toast.className = `pointer-events-auto border ${accentColors[type] || accentColors.info} backdrop-blur-md rounded-2xl px-4 py-3 shadow-2xl transition-all duration-300 transform translate-y-0 opacity-100`;
+      toast.innerHTML = `
+        <div class="text-xs font-bold text-white">${title}</div>
+        <div class="text-[11px] text-slate-300 mt-0.5">${message}</div>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP APP
+    // =========================================================================
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setupPWA();
+      updateSettingsUI();
+      updateDailyFuelUI();
+      renderHistoryAndStats();
+      updateTimerUI();
+
+      // Tick every second for live countdown
+      setInterval(updateTimerUI, 1000);
+    });
+  </script>
+</body>
+</html>

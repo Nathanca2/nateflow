@@ -1,0 +1,25 @@
+{
+  "name": "NateFlow 16:8",
+  "short_name": "NateFlow",
+  "description": "NateFlow — Nathan's Personal 16-Hour Fasting & 8-Hour Eating Window Tracker",
+  "start_url": "/nateflow/",
+  "scope": "/nateflow/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090D16",
+  "theme_color": "#090D16",
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/4F46E5/FFFFFF/png?text=N",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://placehold.co/512x512/4F46E5/FFFFFF/png?text=N",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
